@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>The Wig Effect Bar | Dark Intensity | Elite Wig Making Academy</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Sharp Inter + Playfair for bold elegance -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0502;
+            background-image: radial-gradient(circle at 25% 40%, rgba(230, 126, 34, 0.12) 0%, #030101 95%);
+            font-family: 'Inter', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #f0e6db;
+            scroll-behavior: smooth;
+        }
+
+        /* main container - dark glassmorphic intensity */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(10, 7, 5, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(230, 126, 34, 0.4);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(230, 126, 34, 0.3);
+        }
+
+        /* header - dark opulent, fiery accents */
+        .header {
+            background: linear-gradient(135deg, #0c0704 0%, #1f1109 100%);
+            padding: 1.8rem 2rem;
+            text-align: center;
+            border-bottom: 3px solid #e67e22;
+            position: relative;
+        }
+        .header::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #f39c12, #e67e22, #f39c12, transparent);
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            letter-spacing: -0.3px;
+            background: linear-gradient(145deg, #FFD599, #f5b041, #e67e22);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(230,126,34,0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-weight: 900;
+        }
+
+        .header h1 i {
+            color: #e67e22;
+            font-size: 1.9rem;
+            filter: drop-shadow(0 0 4px #f39c12);
+        }
+
+        /* image gallery - dark, sleek, intense glow */
+        .images {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2.8rem 2rem;
+            background: rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(230,126,34,0.25);
+        }
+
+        .image-card {
+            flex: 1 1 280px;
+            max-width: 340px;
+            background: #0f0b08;
+            border-radius: 32px;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(230,126,34,0.3);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(230, 126, 34, 0.5);
+        }
+
+        .image-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 35px 45px -18px rgba(230,126,34,0.35), 0 0 0 2px #e67e22;
+            border-color: #e67e22;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease, filter 0.4s;
+            filter: brightness(0.92) contrast(1.1);
+        }
+
+        .image-card:hover img {
+            transform: scale(1.03);
+            filter: brightness(1.05) contrast(1.15);
+        }
+
+        .image-caption {
+            padding: 1rem 0.9rem;
+            text-align: center;
+            font-weight: 800;
+            background: #0f0b08;
+            font-size: 0.95rem;
+            color: #f3cd81;
+            border-top: 1px solid rgba(230,126,34,0.4);
+            letter-spacing: -0.2px;
+        }
+
+        .image-caption i {
+            color: #e67e22;
+            margin: 0 5px;
+        }
+
+        /* content area */
+        .content {
+            padding: 2rem 2.2rem 2.8rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 800;
+            margin: 2rem 0 1rem 0;
+            color: #f3cf9a;
+            border-left: 6px solid #e67e22;
+            padding-left: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            text-shadow: 0 1px 2px black;
+        }
+
+        .section-title i {
+            color: #e67e22;
+            font-size: 1.8rem;
+        }
+
+        ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 0.9rem 1.8rem;
+            margin: 1rem 0 1.5rem 0;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 1.8rem;
+            margin-bottom: 0.6rem;
+            font-size: 1rem;
+            line-height: 1.45;
+            font-weight: 500;
+            color: #e5d6ca;
+        }
+
+        ul li::before {
+            content: "🔥";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 0.9rem;
+            color: #e67e22;
+        }
+        .bonus ul li::before {
+            content: "⚡";
+        }
+
+        /* price blocks - intense neon */
+        .price {
+            background: linear-gradient(125deg, #0f0804, #1e120b);
+            padding: 0.6rem 1.5rem;
+            border-radius: 60px;
+            color: #ffdeae;
+            font-weight: 900;
+            font-size: 1.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 12px rgba(230,126,34,0.5), 0 6px 14px rgba(0, 0, 0, 0.4);
+            transition: all 0.2s;
+            letter-spacing: -0.3px;
+            border: 1px solid rgba(230,126,34,0.6);
+        }
+
+        .price i {
+            font-size: 1.4rem;
+            color: #e67e22;
+        }
+
+        .duration {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1c130e;
+            padding: 0.6rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 700;
+            color: #f3cf9a;
+            font-size: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            border: 1px solid rgba(230,126,34,0.4);
+        }
+
+        .duration i {
+            font-size: 1rem;
+            color: #e67e22;
+        }
+
+        /* bonus package - intense dark gradient */
+        .bonus {
+            background: linear-gradient(115deg, #0e0906, #170f0a);
+            border-radius: 2rem;
+            padding: 1.3rem 1.8rem;
+            margin: 0.8rem 0 1.4rem;
+            border: 1px solid rgba(230,126,34,0.5);
+            box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+        }
+
+        .note {
+            background: #0f0905;
+            border-left: 6px solid #e67e22;
+            padding: 1rem 1.6rem;
+            border-radius: 24px;
+            margin: 2rem 0 1.8rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #e0cfbe;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            border-right: 1px solid rgba(230,126,34,0.2);
+        }
+
+        /* contact section - bold dark with fiery buttons */
+        .contact {
+            text-align: center;
+            background: #070402;
+            border-radius: 40px;
+            padding: 2rem 2rem;
+            margin-top: 2.2rem;
+            color: #ffefdb;
+            background-image: radial-gradient(circle at 20% 30%, rgba(230,126,34,0.12) 0%, #030100 95%);
+            border: 1px solid rgba(230,126,34,0.5);
+            box-shadow: 0 12px 28px -10px black;
+        }
+
+        .contact p {
+            margin: 0.7rem 0;
+            font-weight: 600;
+        }
+
+        .contact a {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #1f2a1b;
+            color: white;
+            text-decoration: none;
+            padding: 0.85rem 1.8rem;
+            border-radius: 60px;
+            margin: 0.6rem 0.7rem;
+            font-weight: 800;
+            transition: all 0.25s;
+            border: none;
+            font-size: 1rem;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(95deg, #0e2a1a, #1e3a28);
+        }
+
+        .contact a:first-of-type {
+            background: linear-gradient(95deg, #0f2b0c, #25a33b);
+            box-shadow: 0 0 8px rgba(37, 163, 59, 0.4);
+        }
+        .contact a:last-child {
+            background: linear-gradient(95deg, #2f1d2c, #ac3a6e);
+            box-shadow: 0 0 8px rgba(172, 58, 110, 0.4);
+        }
+
+        .contact a:hover {
+            transform: translateY(-4px);
+            filter: brightness(1.12);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5), 0 0 12px rgba(230,126,34,0.5);
+        }
+
+        /* floating whatsapp - intense glow */
+        .float-wa {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #25D366;
+            color: white;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(230,126,34,0.4);
+            cursor: pointer;
+            transition: 0.2s;
+            z-index: 1000;
+            border: none;
+        }
+
+        .float-wa:hover {
+            transform: scale(1.1);
+            background: #1ebe5d;
+            box-shadow: 0 0 18px rgba(37, 211, 102, 0.7);
+        }
+
+        /* responsiveness - saturates dark design */
+        @media (max-width: 900px) {
+            body {
+                padding: 1rem;
+            }
+            .content {
+                padding: 1.6rem;
+            }
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .price {
+                font-size: 1.5rem;
+                padding: 0.4rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .images {
+                gap: 1.2rem;
+                padding: 1.5rem;
+            }
+            .image-card img {
+                height: 230px;
+            }
+            ul {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            .price, .duration {
+                font-size: 1.2rem;
+            }
+            .contact a {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+            .float-wa {
+                width: 54px;
+                height: 54px;
+                font-size: 2rem;
+                right: 18px;
+                bottom: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 1.4rem;
+            }
+            .header h1 {
+                font-size: 1.25rem;
+            }
+            .container {
+                border-radius: 1.5rem;
+            }
+        }
+
+        /* intense glowing shimmer effect for image cards */
+        .image-card::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 140%;
+            height: 200%;
+            background: linear-gradient(115deg, rgba(230,126,34,0) 20%, rgba(230,126,34,0.25) 50%, rgba(230,126,34,0) 80%);
+            transform: rotate(25deg);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+        .image-card:hover::after {
+            opacity: 0.4;
+            animation: intenseShimmer 0.8s ease-out;
+        }
+
+        @keyframes intenseShimmer {
+            0% { transform: translateX(-160%) rotate(25deg); opacity: 0; }
+            45% { opacity: 0.5; }
+            100% { transform: translateX(80%) rotate(25deg); opacity: 0; }
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            margin-top: 22px;
+            color: #cb8b54;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        hr {
+            margin: 24px 0 8px;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #e67e22, #f39c12, #e67e22, transparent);
+        }
+
+        /* glowing accent for prices */
+        .price:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 18px rgba(230,126,34,0.7);
+            background: linear-gradient(125deg, #1e120b, #2c1a0f);
+        }
+
+        button, a, .image-card {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Header Bold Dark -->
+    <div class="header">
+        <h1><i class="fas fa-cut"></i> HAIR STYLING & WIG MAKING COURSE <i class="fas fa-crown"></i></h1>
+    </div>
+
+    <!-- Image Gallery - intense dark background -->
+    <div class="images">
+        <div class="image-card">
+            <img src="/image/WhatsApp%20Image%202026-04-24%20at%2014.13.45.jpeg" alt="Glueless Wig masterpiece" onerror="this.src='https://placehold.co/600x650/26180f/e67e22?text=GLUELESS+WIG&font=montserrat';">
+            <div class="image-caption"><i class="fas fa-star"></i> Signature Glueless Wig <i class="fas fa-star"></i></div>
+        </div>
+        <div class="image-card">
+            <img src="/image/WhatsApp%20Image%202026-04-24%20at%2014.13.44.jpeg" alt="Luxury frontal unit" onerror="this.src='https://placehold.co/600x650/1f130a/e67e22?text=LUXURY+FRONTAL&font=montserrat';">
+            <div class="image-caption"><i class="fas fa-magic"></i> Luxury Frontal Unit</div>
+        </div>
+        <div class="image-card">
+            <img src="/image/WhatsApp%20Image%202026-04-24%20at%2014.13.45%20(1).jpeg" alt="Premium stitching method" onerror="this.src='https://placehold.co/600x650/2b1a0c/e67e22?text=PREMIUM+STITCH&font=montserrat';">
+            <div class="image-caption"><i class="fas fa-heart"></i> Premium Stitching Method</div>
+        </div>
+    </div>
+
+    <div class="content">
+        <!-- Main Course -->
+        <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Hair Styling and Wig Making Physical Course</h2>
+        <ul>
+            <li>Introduction to glueless wig construction</li>
+            <li>How to properly take your clients head measurements for glueless wigging</li>
+            <li>Different types of stitches</li>
+            <li>Wig cap adjustment technique</li>
+            <li>Elastic band placement</li>
+            <li>Closure placements</li>
+            <li>Frontal placements</li>
+            <li>How to detangle & wash properly</li>
+            <li>Revamp products</li>
+            <li>Product application</li>
+            <li>Styling products for different types of hairs</li>
+            <li>Sleek press</li>
+            <li>How to achieve heat/heatless curls</li>
+            <li>Center & side part styling</li>
+            <li>Curling patterns and direction</li>
+            <li>Techniques for natural hairline plucking</li>
+            <li>Safe methods for knot bleaching</li>
+        </ul>
+
+        <div style="margin: 15px 0 25px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+            <span class="price"><i class="fas fa-naira-sign"></i> 150,000</span>
+            <span class="duration"><i class="far fa-calendar-alt"></i> 8 Weeks (Full Practical)</span>
+        </div>
+
+        <!-- Machine Wig Making -->
+        <h2 class="section-title"><i class="fas fa-cogs"></i> Machine Wig Making Class</h2>
+        <ul>
+            <li>How to make Custom/Glueless wigs (Professional machine finishing)</li>
+            <li>Industrial stitching, weft placement & pro finishing secrets</li>
+            <li>Learn speed & precision with industrial sewing machines</li>
+        </ul>
+        <div style="margin: 15px 0 5px; display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline;">
+            <span class="price"><i class="fas fa-naira-sign"></i> 50,000</span>
+            <span class="duration"><i class="fas fa-clock"></i> 7 Days (Intensive Bootcamp)</span>
+        </div>
+
+        <!-- Bonus Package -->
+        <h2 class="section-title"><i class="fas fa-gift"></i> BONUS PACKAGE</h2>
+        <div class="bonus">
+            <ul style="display: block;">
+                <li>📊 How to sell to your audience (Sales Funnel Masterclass)</li>
+                <li>📱 How to gain customers from social media (Instagram & TikTok strategies)</li>
+                <li>🎓 Certificate of completion (Industry recognized)</li>
+                <li>🤝 Access to private alumni community</li>
+                <li>💼 Business growth blueprint (pricing & client retention)</li>
+            </ul>
+        </div>
+
+        <div class="note">
+            <i class="fas fa-info-circle"></i> <strong>INTENSE NOTE:</strong> The main course runs for 8 weeks comprehensive training (theory + hands-on). The Machine Wig Making class is a 7 days intensive practical module. You can enroll for both or separately. 🔥 Free starter kit + lifetime mentorship for early birds.
+        </div>
+
+        <!-- Contact - Dark fiery -->
+        <div class="contact">
+            <p><strong>⚡ READY TO BUILD YOUR WIG EMPIRE? ⚡</strong></p>
+            <p>Limited slots — secure your domination now</p>
+            <p>
+                <a href="https://wa.me/2348120378290" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp: 08120378290</a>
+                <a href="https://instagram.com/thewigeffect_bar" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram: @thewigeffect_bar</a>
+            </p>
+            <p style="margin-top: 18px; font-size: 14px;"><i class="fas fa-chart-line"></i> Join 500+ successful graduates | Elite Circle</p>
+        </div>
+        <hr>
+        <div class="footer-note">
+            🔥 HANDS-ON INTENSIVE • INDUSTRY EXPERTS • TOOLS & MATERIALS PROVIDED 🔥
+        </div>
+    </div>
+</div>
+
+<!-- Floating WhatsApp CTA with intense pulse -->
+<div class="float-wa" onclick="window.open('https://wa.me/2348120378290', '_blank')">
+    <i class="fab fa-whatsapp"></i>
+</div>
+
+<script>
+    (function() {
+        console.log("⚡ THE WIG EFFECT BAR — DARK INTENSE MODE | Captivating & Fully Responsive ⚡");
+        
+        // Price intense glow interaction
+        const priceElements = document.querySelectorAll('.price');
+        priceElements.forEach(price => {
+            price.addEventListener('mouseenter', () => {
+                price.style.transform = 'scale(1.03)';
+                price.style.boxShadow = '0 0 20px rgba(230,126,34,0.8), 0 8px 20px black';
+            });
+            price.addEventListener('mouseleave', () => {
+                price.style.transform = 'scale(1)';
+                price.style.boxShadow = '0 0 12px rgba(230,126,34,0.5), 0 6px 14px rgba(0, 0, 0, 0.4)';
+            });
+        });
+        
+        // Image cards dark interactive effect - click zoom
+        const cards = document.querySelectorAll('.image-card');
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const imgWrap = card.querySelector('img');
+                if(imgWrap) {
+                    imgWrap.style.transition = 'transform 0.12s';
+                    imgWrap.style.transform = 'scale(0.96)';
+                    setTimeout(() => {
+                        imgWrap.style.transform = 'scale(1)';
+                    }, 150);
+                }
+            });
+        });
+        
+        // Dynamic responsiveness helper
+        function adjustDarkResponsive() {
+            if(window.innerWidth < 480) {
+                document.querySelectorAll('.price').forEach(p => p.style.fontSize = '1.25rem');
+                document.querySelectorAll('.duration').forEach(d => d.style.fontSize = '0.75rem');
+            } else {
+                document.querySelectorAll('.price').forEach(p => p.style.fontSize = '');
+                document.querySelectorAll('.duration').forEach(d => d.style.fontSize = '');
+            }
+        }
+        window.addEventListener('resize', adjustDarkResponsive);
+        adjustDarkResponsive();
+        
+        // Contact button haptic feedback
+        const contactBtns = document.querySelectorAll('.contact a');
+        contactBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                this.style.transform = 'scale(0.96)';
+                setTimeout(() => { this.style.transform = ''; }, 120);
+            });
+        });
+        
+        // extra container intense border pulse on hover
+        const mainContainer = document.querySelector('.container');
+        if(mainContainer) {
+            mainContainer.addEventListener('mouseenter', () => {
+                mainContainer.style.boxShadow = '0 35px 55px -18px rgba(230,126,34,0.3), 0 0 0 2px #e67e22';
+            });
+            mainContainer.addEventListener('mouseleave', () => {
+                mainContainer.style.boxShadow = '0 30px 50px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(230, 126, 34, 0.4)';
+            });
+        }
+        
+        // dynamic footer fiery remark
+        const footerMsg = document.querySelector('.footer-note');
+        if(footerMsg && !footerMsg.innerHTML.includes('⚡')) {
+            footerMsg.innerHTML = '⚡ LIMITED INTENSIVE SEATS — CLAIM YOUR SPOT ⚡';
+        }
+    })();
+</script>
+</body>
+</html>
